@@ -9,7 +9,7 @@ from .context import (
     resolve_params,
     set_page,
 )
-from .core import ExtraData, PaginationParams
+from .core import ExtraData, PaginationParams, is_limit_offset_raw
 
 T = TypeVar("T")
 
@@ -28,12 +28,14 @@ def paginate(
     params = resolve_params(params)
     raw = params.to_raw_params()
 
+    if not is_limit_offset_raw(raw):
+        raise ValueError(f"'{raw.kind}' params not supported")
+
     total = None
     if raw.include_total:
         total = length_function(sequence)
 
-    lo = raw.as_limit_offset()
-    items = sequence[lo.to_slice()]
+    items = sequence[raw.to_slice()]
 
     if transformer is not None:
         items = transformer(items)

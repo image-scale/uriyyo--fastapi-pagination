@@ -27,11 +27,14 @@ from .core import (
     is_limit_offset_raw,
     link_page_params,
 )
+from .cursor import CursorPage, CursorParams
 from .limit_offset import LimitOffsetPage, LimitOffsetParams
 from .page import Page, Params
 from .pagination import paginate
 
 __all__ = [
+    "CursorPage",
+    "CursorParams",
     "LimitOffsetPage",
     "LimitOffsetParams",
     "Page",

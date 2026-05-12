@@ -25,3 +25,14 @@
 - [ ] paginate(sequence) works with LimitOffsetParams and returns a LimitOffsetPage
 - [ ] A FastAPI GET route returning LimitOffsetPage[int] with paginate([0..99]) returns correct limit/offset/total/items for limit=10&offset=20
 - [ ] add_pagination(app) also works with routes that use LimitOffsetPage response models
+
+## Task 4: Cursor-based pagination
+
+### Acceptance Criteria
+- [ ] CursorParams accepts cursor (optional string, default None) and size (default 50, max 100, min 1) query parameters
+- [ ] CursorParams.to_raw_params() returns CursorRawParams with the cursor value and size
+- [ ] CursorPage[T] is a generic Pydantic model with items, total, current_page (cursor str), current_page_backwards (cursor str), previous_page (cursor str or None), next_page (cursor str or None)
+- [ ] Cursor values are base64-encoded position markers that encode the current offset
+- [ ] CursorPage.create() properly encodes cursors for next/previous navigation
+- [ ] An invalid cursor value in a request returns a 400 error
+- [ ] A FastAPI GET route returning CursorPage[int] with cursor pagination navigates forward through data correctly
