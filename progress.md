@@ -27,3 +27,18 @@
 **Commit**: Add a page customization framework
 **Acceptance**: 15/15 criteria met
 **Verification**: tests FAIL on previous state (ModuleNotFoundError), PASS on current state
+
+## Round 5
+**Task**: Task 6 — Navigation links pagination
+**Files created**: fastapi_pagination/links/__init__.py, fastapi_pagination/links/core.py, fastapi_pagination/links/page_links.py, fastapi_pagination/links/lo_links.py, tests/test_links.py
+**Commit**: Add navigation links to paginated responses
+**Acceptance**: 7/7 criteria met
+**Verification**: tests FAIL on previous state (ImportError), PASS on current state
+
+## Round 6
+**Task**: Task 7 — Async pagination
+**Files created**: fastapi_pagination/async_pagination.py, tests/test_async_pagination.py
+**Files modified**: fastapi_pagination/__init__.py
+**Commit**: Add async pagination
+**Acceptance**: 6/6 criteria met
+**Verification**: tests FAIL on previous state (ImportError), PASS on current state

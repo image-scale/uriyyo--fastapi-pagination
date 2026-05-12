@@ -66,3 +66,13 @@
 - [ ] First page has no "prev" link, last page has no "next" link
 - [ ] Empty result sets have correct links (first=last=page 1, no next/prev)
 - [ ] LinksPage works with add_pagination() and returns correct links for page 1, middle, and last pages of a 200-item dataset with default size 50
+
+## Task 7: Async pagination
+
+### Acceptance Criteria
+- [x] async_paginate(sequence) works the same as paginate() but is an async function
+- [x] async_paginate supports async length_function (async def len_func(seq): return len(seq))
+- [x] async_paginate supports async transformer function
+- [x] async_paginate returns correct pagination results matching the sync version
+- [x] async_paginate works with explicit params
+- [x] async_paginate raises for unsupported cursor params like sync paginate

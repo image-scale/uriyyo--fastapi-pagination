@@ -30,6 +30,7 @@ from .core import (
 from .cursor import CursorPage, CursorParams
 from .limit_offset import LimitOffsetPage, LimitOffsetParams
 from .page import Page, Params
+from .async_pagination import async_paginate
 from .pagination import paginate
 
 __all__ = [
@@ -39,6 +40,7 @@ __all__ = [
     "LimitOffsetParams",
     "Page",
     "Params",
+    "async_paginate",
     "add_pagination",
     "apply_items_transformer",
     "create_page",
