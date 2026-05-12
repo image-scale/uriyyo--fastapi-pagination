@@ -36,3 +36,22 @@
 - [ ] CursorPage.create() properly encodes cursors for next/previous navigation
 - [ ] An invalid cursor value in a request returns a 400 error
 - [ ] A FastAPI GET route returning CursorPage[int] with cursor pagination navigates forward through data correctly
+
+## Task 5: Page customization framework
+
+### Acceptance Criteria
+- [ ] CustomizedPage[Page, UseName("MyPage")] creates a new page class with name "MyPage"
+- [ ] CustomizedPage[Page, UseModule("my_module")] creates a new page class with module "my_module"
+- [ ] CustomizedPage[Page] with no customizers returns the original page class
+- [ ] CustomizedPage raises TypeError for invalid customizer objects
+- [ ] UseParams(CustomParams) replaces the params class on the customized page
+- [ ] UseParamsFields(page=10, size=20) creates page with modified default params values
+- [ ] UseParamsFields raises ValueError for unknown field names
+- [ ] UseIncludeTotal(False) creates params that don't request total count
+- [ ] UseAdditionalFields(name=int, other=(str, "default")) adds fields to the page model
+- [ ] UseExcludedFields("total") excludes the total field from serialization
+- [ ] UseFieldsAliases(total="count") adds serialization alias to the total field
+- [ ] UseOptionalParams() makes all params fields optional (default None)
+- [ ] UseModelConfig(populate_by_name=False) applies pydantic config to the page
+- [ ] Double customization works: CustomizedPage[CustomizedPage[Page, X], Y]
+- [ ] Custom PageCustomizer subclass can modify the page namespace

@@ -115,6 +115,23 @@ class PageBase(BaseModel, ABC, Generic[T]):
             pass
 
     @classmethod
+    def __pydantic_init_subclass__(cls, **kwargs: Any) -> None:
+        super().__pydantic_init_subclass__(**kwargs)
+        from contextlib import suppress
+        from pydantic import PydanticUndefinedAnnotation
+
+        for field_name in cls.__excluded_fields__:
+            if field_name in cls.model_fields:
+                cls.model_fields[field_name].exclude = True
+        for field_name, alias in cls.__field_aliases__.items():
+            if field_name in cls.model_fields:
+                cls.model_fields[field_name].serialization_alias = alias
+
+        if cls.__excluded_fields__ or cls.__field_aliases__:
+            with suppress(PydanticUndefinedAnnotation):
+                cls.model_rebuild(force=True)
+
+    @classmethod
     @abstractmethod
     def create(
         cls,
