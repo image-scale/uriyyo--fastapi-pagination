@@ -20,3 +20,10 @@
 **Commit**: Add cursor-based pagination for efficient navigation through large datasets
 **Acceptance**: 7/7 criteria met
 **Verification**: tests FAIL on previous state (ModuleNotFoundError), PASS on current state
+
+## Round 4
+**Task**: Task 5 — Page customization framework
+**Files created**: fastapi_pagination/customization.py, tests/test_customization.py
+**Commit**: Add a page customization framework
+**Acceptance**: 15/15 criteria met
+**Verification**: tests FAIL on previous state (ModuleNotFoundError), PASS on current state

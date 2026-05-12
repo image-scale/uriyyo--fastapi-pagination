@@ -8,6 +8,6 @@ Build the pagination library feature-by-feature starting with the most fundament
 - [x] Task 2: Implement limit-offset pagination as an alternative to page-based — LimitOffsetPage/LimitOffsetParams that use direct limit and offset values instead of page numbers (limit_offset module + tests)
 - [x] Task 3: (Merged into Task 1 — transformer/additional_data/request/response already delivered)
 - [x] Task 4: Implement cursor-based pagination — CursorPage/CursorParams with base64-encoded cursor tokens for efficient forward/backward navigation through large datasets (cursor module + tests)
-- [>] Task 5: Implement the page customization framework — a generic CustomizedPage system that applies modifier classes to alter page/params behavior including field visibility, aliases, custom params, and total inclusion control (customization module + tests)
-- [ ] Task 6: Implement navigation links pagination — page types that include first/prev/next/last navigation URLs in the response body and optionally as RFC 5988 Link headers (links module + tests)
+- [x] Task 5: Implement the page customization framework — a generic CustomizedPage system that applies modifier classes to alter page/params behavior including field visibility, aliases, custom params, and total inclusion control (customization module + tests)
+- [>] Task 6: Implement navigation links pagination — page types that include first/prev/next/last navigation URLs in the response body and optionally as RFC 5988 Link headers (links module + tests)
 - [ ] Task 7: Implement async pagination — an async version of paginate that supports awaitable data sources and async items transformers (async paginate + tests)

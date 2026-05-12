@@ -55,3 +55,14 @@
 - [ ] UseModelConfig(populate_by_name=False) applies pydantic config to the page
 - [ ] Double customization works: CustomizedPage[CustomizedPage[Page, X], Y]
 - [ ] Custom PageCustomizer subclass can modify the page namespace
+
+## Task 6: Navigation links pagination
+
+### Acceptance Criteria
+- [ ] LinksPage (page-based) includes a "links" computed field with first/last/self/next/prev URLs
+- [ ] LinksLimitOffsetPage (limit-offset based) includes a "links" computed field with offset-based navigation URLs
+- [ ] Links are path-only by default (e.g., "/items?page=2" not "http://localhost/items?page=2")
+- [ ] UseHeaderLinks adds RFC 5988 Link headers to the HTTP response instead of body links
+- [ ] First page has no "prev" link, last page has no "next" link
+- [ ] Empty result sets have correct links (first=last=page 1, no next/prev)
+- [ ] LinksPage works with add_pagination() and returns correct links for page 1, middle, and last pages of a 200-item dataset with default size 50
