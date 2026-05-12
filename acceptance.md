@@ -1,3 +1,16 @@
 # Acceptance Criteria
 
-(Updated before each feature implementation. Define what "done" means for each task.)
+## Task 1: Core page-based pagination with FastAPI integration
+
+### Acceptance Criteria
+- [ ] Params accepts page (default 1, min 1) and size (default 50, max 100, min 1) query parameters
+- [ ] Params.to_raw_params() returns limit=size, offset=size*(page-1)
+- [ ] Page[T] is a generic Pydantic model with items (list of T), total (int >= 0), page (int), size (int), pages (int = ceil(total/size))
+- [ ] Page.create(items, total, params) constructs a Page from raw data
+- [ ] paginate(sequence) slices a list using limit/offset from params and returns a Page
+- [ ] paginate(sequence, params) works with explicit params without needing context
+- [ ] paginate with custom length_function uses that function instead of len()
+- [ ] pagination_ctx(params_type) returns a FastAPI dependency that injects params from query string
+- [ ] add_pagination(app) automatically patches routes with Page response models to inject pagination dependency
+- [ ] UninitializedError is raised when resolving params without context setup
+- [ ] A FastAPI GET route returning Page[int] with paginate([0..99]) returns correct page/size/total/pages/items for page=1,size=10 and page=2,size=20
